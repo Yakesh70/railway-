@@ -8,49 +8,52 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 220 25% 10%;
+    --background: 215 30% 8%;
     --foreground: 210 40% 98%;
 
-    --card: 220 20% 14%;
+    --card: 215 25% 12%;
     --card-foreground: 210 40% 98%;
 
-    --popover: 220 20% 12%;
+    --popover: 215 25% 10%;
     --popover-foreground: 210 40% 98%;
 
     --primary: 195 100% 50%;
-    --primary-foreground: 220 25% 10%;
+    --primary-foreground: 215 30% 8%;
 
-    --secondary: 220 20% 18%;
+    --secondary: 215 20% 15%;
     --secondary-foreground: 210 40% 98%;
 
-    --muted: 220 15% 25%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 215 15% 20%;
+    --muted-foreground: 215 20% 60%;
 
     --accent: 195 100% 50%;
-    --accent-foreground: 220 25% 10%;
+    --accent-foreground: 215 30% 8%;
 
-    --destructive: 0 85% 60%;
+    --destructive: 0 85% 55%;
     --destructive-foreground: 210 40% 98%;
 
     --success: 142 70% 45%;
     --success-foreground: 210 40% 98%;
 
     --warning: 38 92% 50%;
-    --warning-foreground: 220 25% 10%;
+    --warning-foreground: 215 30% 8%;
 
-    --border: 220 20% 25%;
-    --input: 220 20% 18%;
+    --border: 215 20% 20%;
+    --input: 215 20% 15%;
     --ring: 195 100% 50%;
+
+    --sidebar: 215 30% 10%;
+    --sidebar-foreground: 210 40% 98%;
 
     --radius: 0.5rem;
 
-    --alert-pulse: 0 85% 60%;
-    --grid-line: 220 20% 20%;
+    --alert-pulse: 0 85% 55%;
+    --grid-line: 215 20% 18%;
     
     --gradient-primary: linear-gradient(135deg, hsl(195 100% 50% / 0.1), hsl(195 100% 50% / 0.05));
-    --gradient-alert: linear-gradient(135deg, hsl(0 85% 60% / 0.2), hsl(0 85% 60% / 0.1));
+    --gradient-alert: linear-gradient(135deg, hsl(0 85% 55% / 0.3), hsl(0 85% 55% / 0.15));
     --shadow-glow: 0 0 20px hsl(195 100% 50% / 0.3);
-    --shadow-alert: 0 0 30px hsl(0 85% 60% / 0.5);
+    --shadow-alert: 0 0 30px hsl(0 85% 55% / 0.5);
   }
 }
 
