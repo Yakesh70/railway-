@@ -1,73 +1,122 @@
-# Welcome to your Lovable project
+# 🚂 Southern Railway AI Security System
 
-## Project info
+## Overview
+AI-Powered Person Detection & Enhancement System for Railway Security using YOLO (COCO-SSD) model.
 
-**URL**: https://lovable.dev/projects/7554a438-09b4-4617-ab0e-ebd38d17924a
+## Features
+- ✅ Real-time person detection with YOLO AI
+- ✅ Video upload and processing
+- ✅ Image enhancement and capture
+- ✅ Audio alerts on detection
+- ✅ Export reports (Excel & PDF)
+- ✅ Live statistics dashboard
+- ✅ Professional UI with Southern Railway branding
 
-## How can I edit this code?
+## Quick Start
 
-There are several ways of editing your application.
+### 1. Install Dependencies
+```bash
+npm install
+```
 
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/7554a438-09b4-4617-ab0e-ebd38d17924a) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+### 2. Run Development Server
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+### 3. Open Browser
+Navigate to: `http://localhost:5173`
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## How to Use
 
-**Use GitHub Codespaces**
+1. **Upload Video**: Click "Upload CCTV Video" and select a video file
+2. **Wait for AI**: Wait for "YOLO AI Active" status
+3. **Detect Person**: Click "Detect & Enhance Person" button
+4. **View Results**: See detection with green border, beep sound, and captured photo
+5. **Export Reports**: Use "Export Excel" or "Export PDF" buttons
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Project Structure
 
-## What technologies are used for this project?
+```
+src/
+├── components/
+│   └── UltimateRailwayDemo.tsx    # Main UI component
+├── hooks/
+│   └── useRealYOLODetection.ts    # YOLO detection logic
+├── utils/
+│   └── exportReport.ts            # Export functionality
+└── types/
+    └── detection.ts               # TypeScript types
+```
 
-This project is built with:
+## Key Technologies
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+- **React + TypeScript**: Frontend framework
+- **TensorFlow.js**: AI/ML library
+- **COCO-SSD**: YOLO object detection model
+- **Tailwind CSS**: Styling
+- **Vite**: Build tool
+- **XLSX**: Excel export
 
-## How can I deploy this project?
+## Demo Features
 
-Simply open [Lovable](https://lovable.dev/projects/7554a438-09b4-4617-ab0e-ebd38d17924a) and click on Share -> Publish.
+### Detection System
+- Real YOLO AI model (not simulation)
+- 20+ object detection per frame
+- 20% confidence threshold for better accuracy
+- 1.5 second detection intervals
 
-## Can I connect a custom domain to my Lovable project?
+### Export System
+- Excel reports with all detection data
+- PDF reports with images and branding
+- Professional formatting for railway use
 
-Yes, you can!
+### Statistics
+- Total detections counter
+- Average confidence percentage
+- Last detection timestamp
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## For Demo Presentation
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+1. Upload a video with clear people
+2. Show real-time detection working
+3. Demonstrate export functionality
+4. Highlight professional UI and branding
+5. Explain AI accuracy and data logging
+
+## Build for Production
+
+```bash
+npm run build
+```
+
+## Environment Variables
+
+Create `.env` file:
+```
+VITE_SUPABASE_PROJECT_ID="your-project-id"
+VITE_SUPABASE_PUBLISHABLE_KEY="your-key"
+VITE_SUPABASE_URL="your-url"
+```
+
+## Browser Compatibility
+
+- Chrome (recommended)
+- Firefox
+- Safari
+- Edge
+
+## Performance Notes
+
+- Uses WebGL backend for TensorFlow.js
+- Optimized for real-time detection
+- Efficient memory management
+- Responsive design
+
+## Support
+
+For issues or questions, contact the development team.
+
+---
+
+**© 2024 Southern Railway Security System - AI-Powered Surveillance**
