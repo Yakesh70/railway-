@@ -10,53 +10,52 @@ const FiltersSidebar = () => {
   const [confidenceLevel, setConfidenceLevel] = useState([80]);
 
   return (
-    <div className="w-64 bg-sidebar border-r border-border h-screen flex flex-col">
+    <div className="flex flex-col h-full">
       {/* Sites Section */}
-      <div className="border-b border-border">
+      <div className="border-b border-slate-700">
         <button
           onClick={() => setSitesExpanded(!sitesExpanded)}
-          className="w-full px-6 py-4 flex items-center justify-between text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+          className="w-full px-6 py-4 flex items-center justify-between text-sm font-medium text-slate-300 hover:text-white transition-colors"
         >
-          Sites
+          🏢 Sites
           {sitesExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
         </button>
         {sitesExpanded && (
           <div className="px-6 pb-4">
-            <div className="text-sm text-foreground">All Cameras</div>
+            <div className="text-sm text-white bg-slate-800 px-3 py-2 rounded">
+              📹 All Cameras (4)
+            </div>
           </div>
         )}
       </div>
 
       {/* Filters Section */}
-      <div className="border-b border-border flex-1 overflow-y-auto">
+      <div className="border-b border-slate-700 flex-1 overflow-y-auto">
         <div className="px-6 py-4">
-          <h3 className="text-sm font-medium text-muted-foreground mb-4">Filters</h3>
+          <h3 className="text-sm font-medium text-slate-300 mb-4">🔍 Detection Filters</h3>
           <div className="space-y-4">
             <div className="flex items-center space-x-3">
-              <Checkbox id="anomaly" defaultChecked className="border-primary data-[state=checked]:bg-primary" />
-              <Label htmlFor="anomaly" className="text-sm text-foreground cursor-pointer">
-                Anomaly
+              <Checkbox id="anomaly" defaultChecked className="border-blue-500 data-[state=checked]:bg-blue-600" />
+              <Label htmlFor="anomaly" className="text-sm text-white cursor-pointer">
+                🚨 Anomaly
               </Label>
             </div>
             <div className="flex items-center space-x-3">
-              <Checkbox id="person" className="border-muted-foreground" />
-              <Label htmlFor="person" className="text-sm text-foreground cursor-pointer">
-                Person
+              <Checkbox id="person" className="border-slate-500" />
+              <Label htmlFor="person" className="text-sm text-white cursor-pointer">
+                👤 Person
               </Label>
             </div>
             <div className="flex items-center space-x-3">
-              <Checkbox id="vehicle" className="border-muted-foreground" />
-              <Label htmlFor="vehicle" className="text-sm text-foreground cursor-pointer">
-                Vehicle
+              <Checkbox id="vehicle" className="border-slate-500" />
+              <Label htmlFor="vehicle" className="text-sm text-white cursor-pointer">
+                🚗 Vehicle
               </Label>
             </div>
-            <div className="flex items-center space-x-3">
-              <Checkbox id="confidence" className="border-muted-foreground" />
-              <Label htmlFor="confidence" className="text-sm text-foreground cursor-pointer">
-                Confidence
+            <div className="mt-6">
+              <Label className="text-sm text-slate-300 mb-2 block">
+                🎯 Confidence Threshold
               </Label>
-            </div>
-            <div className="pt-2">
               <Slider
                 value={confidenceLevel}
                 onValueChange={setConfidenceLevel}
@@ -64,28 +63,33 @@ const FiltersSidebar = () => {
                 step={1}
                 className="w-full"
               />
-              <div className="text-right text-sm text-foreground mt-2">{confidenceLevel[0]}%</div>
+              <div className="text-right text-sm text-blue-400 mt-2 font-mono">{confidenceLevel[0]}%</div>
             </div>
           </div>
         </div>
       </div>
 
       {/* Live Section */}
-      <div className="border-t border-border">
+      <div className="border-t border-slate-700">
         <button
           onClick={() => setLiveExpanded(!liveExpanded)}
-          className="w-full px-6 py-4 flex items-center justify-between text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+          className="w-full px-6 py-4 flex items-center justify-between text-sm font-medium text-slate-300 hover:text-white transition-colors"
         >
-          Live
+          🔴 Live Feed
           {liveExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
         </button>
         {liveExpanded && (
-          <div className="px-6 pb-4 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="text-sm text-muted-foreground">VI</div>
-            </div>
-            <div className="w-10 h-6 bg-primary rounded-full relative cursor-pointer">
-              <div className="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+          <div className="px-6 pb-4">
+            <div className="bg-slate-800 p-3 rounded-lg">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-sm text-slate-300">Video Intelligence</span>
+                <div className="w-10 h-6 bg-green-600 rounded-full relative cursor-pointer">
+                  <div className="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+                </div>
+              </div>
+              <div className="text-xs text-green-400">
+                • Real-time processing active
+              </div>
             </div>
           </div>
         )}

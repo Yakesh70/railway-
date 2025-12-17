@@ -1,4 +1,4 @@
-import { Search, Shield, User, Clock } from 'lucide-react';
+import { Shield, User, Clock } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 const MonitoringHeader = () => {
@@ -20,39 +20,42 @@ const MonitoringHeader = () => {
   };
 
   return (
-    <header className="h-20 bg-card border-b border-border flex items-center justify-between px-8">
+    <header className="h-16 bg-slate-900 border-b border-slate-700 flex items-center justify-between px-6">
       {/* Left: Logo and Title */}
-      <div className="flex items-center gap-6">
+      <div className="flex items-center gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-primary rounded flex items-center justify-center">
-            <Shield className="w-6 h-6 text-primary-foreground" />
+          <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+            <Shield className="w-6 h-6 text-white" />
           </div>
-          <div className="flex items-center gap-4">
-            <h1 className="text-xl font-bold text-foreground">Sentinel AI</h1>
-            <span className="text-lg text-muted-foreground font-medium">Monitoring</span>
+          <div>
+            <h1 className="text-xl font-bold text-white">AI Eye Guard</h1>
+            <span className="text-sm text-slate-400">Surveillance System</span>
           </div>
         </div>
       </div>
 
-      {/* Right: Search, Status, User, Time */}
+      {/* Center: System Status */}
       <div className="flex items-center gap-6">
-        <div className="flex items-center gap-2 text-sm">
-          <Search className="w-5 h-5 text-muted-foreground" />
+        <div className="flex items-center gap-2 bg-slate-800 px-4 py-2 rounded-lg">
+          <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
+          <span className="text-green-400 font-medium text-sm">SYSTEM ONLINE</span>
         </div>
         
-        <div className="flex items-center gap-2 text-sm">
-          <span className="text-muted-foreground">System:</span>
-          <span className="text-success font-semibold">GREEN</span>
+        <div className="flex items-center gap-2 bg-slate-800 px-4 py-2 rounded-lg">
+          <span className="text-slate-400 text-sm">Active Cameras:</span>
+          <span className="text-white font-bold">4/4</span>
         </div>
+      </div>
 
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 bg-muted rounded-full flex items-center justify-center">
-            <User className="w-5 h-5 text-foreground" />
-          </div>
-          <div className="flex items-center gap-2 text-foreground font-medium">
-            <Clock className="w-4 h-4" />
-            {formatTime(currentTime)}
-          </div>
+      {/* Right: Time and User */}
+      <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 text-white">
+          <Clock className="w-4 h-4 text-slate-400" />
+          <span className="font-mono text-sm">{formatTime(currentTime)}</span>
+        </div>
+        
+        <div className="w-8 h-8 bg-slate-700 rounded-full flex items-center justify-center">
+          <User className="w-4 h-4 text-slate-300" />
         </div>
       </div>
     </header>
